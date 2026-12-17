@@ -1,0 +1,138 @@
+[gd_scene format=3 uid="uid://u5o8hv3lgrsx"]
+
+[ext_resource type="Script" uid="uid://bu4ls0bklpyg6" path="res://script/santa.gd" id="1_pirku"]
+[ext_resource type="Texture2D" uid="uid://dx8edf143woxi" path="res://Assest/Player/custom santa animation.png" id="2_pirku"]
+[ext_resource type="Texture2D" uid="uid://ben3olrl2cjod" path="res://Assest/UI/pause.png" id="3_u12st"]
+[ext_resource type="Texture2D" uid="uid://bxged0qgbpjhn" path="res://Assest/UI/play.png" id="4_ypbfk"]
+[ext_resource type="Texture2D" uid="uid://hovau21anyxp" path="res://Assest/UI/ui.png" id="5_kyfhr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fqnpi"]
+atlas = ExtResource("2_pirku")
+region = Rect2(0, 0, 384, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g358a"]
+atlas = ExtResource("2_pirku")
+region = Rect2(384, 0, 384, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u12st"]
+atlas = ExtResource("2_pirku")
+region = Rect2(768, 0, 384, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ypbfk"]
+atlas = ExtResource("2_pirku")
+region = Rect2(1152, 0, 384, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kyfhr"]
+atlas = ExtResource("2_pirku")
+region = Rect2(1536, 0, 384, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d223e"]
+atlas = ExtResource("2_pirku")
+region = Rect2(1920, 0, 384, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wjcxw"]
+atlas = ExtResource("2_pirku")
+region = Rect2(2304, 0, 384, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vb54c"]
+atlas = ExtResource("2_pirku")
+region = Rect2(2688, 0, 384, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_d0vl4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fqnpi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g358a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u12st")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ypbfk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kyfhr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d223e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wjcxw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vb54c")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ixlb6"]
+size = Vector2(297, 148)
+
+[node name="santa" type="Node2D" unique_id=1726096626]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1929045806]
+motion_mode = 1
+script = ExtResource("1_pirku")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=23101372]
+position = Vector2(73.00001, 497)
+scale = Vector2(0.9036458, 0.87890625)
+sprite_frames = SubResource("SpriteFrames_d0vl4")
+frame_progress = 0.02864097
+flip_h = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1800475367]
+position = Vector2(69.5, 485)
+shape = SubResource("RectangleShape2D_ixlb6")
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=826375953]
+offset = Vector2(270, 0)
+limit_top = 0
+limit_bottom = 936
+
+[node name="ui" type="Node2D" parent="." unique_id=71189384]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="ui" unique_id=1863307549]
+
+[node name="pause" type="TextureButton" parent="ui/CanvasLayer" unique_id=333686062]
+offset_left = 739.0
+offset_top = 19.999998
+offset_right = 1251.0
+offset_bottom = 452.0
+scale = Vector2(0.2, 0.2)
+texture_normal = ExtResource("3_u12st")
+
+[node name="play" type="TextureButton" parent="ui/CanvasLayer" unique_id=128166685]
+offset_left = 483.00006
+offset_top = 419.99997
+offset_right = 966.00006
+offset_bottom = 871.0
+scale = Vector2(0.4, 0.4)
+texture_normal = ExtResource("4_ypbfk")
+
+[node name="menu" type="TextureRect" parent="ui/CanvasLayer" unique_id=1931474898]
+offset_left = 108.0
+offset_top = 169.0
+offset_right = 1098.0
+offset_bottom = 1193.0
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("5_kyfhr")
+
+[node name="restart" type="Button" parent="ui/CanvasLayer" unique_id=2139408522]
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="exit" type="Button" parent="ui/CanvasLayer" unique_id=1144974910]
+offset_right = 8.0
+offset_bottom = 8.0
+
+[connection signal="ready" from="CharacterBody2D" to="CharacterBody2D" method="_on_ready"]
+[connection signal="pressed" from="ui/CanvasLayer/pause" to="CharacterBody2D" method="_on_pause_pressed"]
+[connection signal="pressed" from="ui/CanvasLayer/play" to="CharacterBody2D" method="_on_play_pressed"]
+[connection signal="pressed" from="ui/CanvasLayer/restart" to="CharacterBody2D" method="_on_restart_pressed"]
+[connection signal="pressed" from="ui/CanvasLayer/exit" to="CharacterBody2D" method="_on_exit_pressed"]

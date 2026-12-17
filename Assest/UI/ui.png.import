@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://caqrrc0g1dgav"
-path="res://.godot/imported/pause and quit button.png-9cf2835ef6ec02cf781c89e1c17c815a.ctex"
+uid="uid://hovau21anyxp"
+path="res://.godot/imported/ui.png-968657e2a060df8f991f346cb97b6208.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assest/UI/pause and quit button.png"
-dest_files=["res://.godot/imported/pause and quit button.png-9cf2835ef6ec02cf781c89e1c17c815a.ctex"]
+source_file="res://Assest/UI/ui.png"
+dest_files=["res://.godot/imported/ui.png-968657e2a060df8f991f346cb97b6208.ctex"]
 
 [params]
 

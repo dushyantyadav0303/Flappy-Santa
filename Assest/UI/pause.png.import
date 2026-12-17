@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bu88pcb638ss6"
-path="res://.godot/imported/Start button Green.png-3786ffaa267cc273f0dab13160ba05a7.ctex"
+uid="uid://ben3olrl2cjod"
+path="res://.godot/imported/pause.png-b6bf2ba00eedcf83f8325b77b86aebdd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assest/UI/Start button Green.png"
-dest_files=["res://.godot/imported/Start button Green.png-3786ffaa267cc273f0dab13160ba05a7.ctex"]
+source_file="res://Assest/UI/pause.png"
+dest_files=["res://.godot/imported/pause.png-b6bf2ba00eedcf83f8325b77b86aebdd.ctex"]
 
 [params]
 

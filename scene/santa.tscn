@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://bu4ls0bklpyg6" path="res://script/santa.gd" id="1_pirku"]
 [ext_resource type="Texture2D" uid="uid://dx8edf143woxi" path="res://Assest/Player/custom santa animation.png" id="2_pirku"]
+[ext_resource type="Texture2D" uid="uid://ben3olrl2cjod" path="res://Assest/UI/pause.png" id="3_u12st"]
+[ext_resource type="Texture2D" uid="uid://bxged0qgbpjhn" path="res://Assest/UI/play.png" id="4_ypbfk"]
+[ext_resource type="Texture2D" uid="uid://hovau21anyxp" path="res://Assest/UI/ui.png" id="5_kyfhr"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fqnpi"]
 atlas = ExtResource("2_pirku")
@@ -73,15 +76,15 @@ size = Vector2(297, 148)
 [node name="santa" type="Node2D" unique_id=1726096626]
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1929045806]
+position = Vector2(164, 5)
 motion_mode = 1
 script = ExtResource("1_pirku")
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=23101372]
-position = Vector2(73, 497)
+position = Vector2(73.00001, 497)
 scale = Vector2(0.9036458, 0.87890625)
 sprite_frames = SubResource("SpriteFrames_d0vl4")
-autoplay = "default"
-frame_progress = 0.782977
+frame_progress = 0.015508406
 flip_h = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1800475367]
@@ -92,3 +95,59 @@ shape = SubResource("RectangleShape2D_ixlb6")
 offset = Vector2(270, 0)
 limit_top = 0
 limit_bottom = 936
+
+[node name="ui" type="Node2D" parent="." unique_id=71189384]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="ui" unique_id=1863307549]
+
+[node name="pause" type="TextureButton" parent="ui/CanvasLayer" unique_id=333686062]
+offset_left = 739.0
+offset_top = 19.999998
+offset_right = 1251.0
+offset_bottom = 452.0
+scale = Vector2(0.2, 0.2)
+texture_normal = ExtResource("3_u12st")
+
+[node name="play" type="TextureButton" parent="ui/CanvasLayer" unique_id=128166685]
+offset_left = 483.00006
+offset_top = 419.99997
+offset_right = 966.00006
+offset_bottom = 871.0
+scale = Vector2(0.4, 0.4)
+texture_normal = ExtResource("4_ypbfk")
+
+[node name="menu" type="TextureRect" parent="ui/CanvasLayer" unique_id=1931474898]
+offset_left = 108.0
+offset_top = 169.0
+offset_right = 1098.0
+offset_bottom = 1193.0
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("5_kyfhr")
+
+[node name="exit" type="Button" parent="ui/CanvasLayer" unique_id=1144974910]
+process_mode = 3
+offset_left = 288.0
+offset_top = 540.0
+offset_right = 296.0
+offset_bottom = 548.0
+scale = Vector2(33.649567, 9.615563)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 0.4)
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 0.4)
+theme_override_colors/icon_focus_color = Color(1, 1, 1, 0.4)
+theme_override_colors/icon_pressed_color = Color(1, 1, 1, 0.4)
+theme_override_colors/icon_hover_color = Color(1, 1, 1, 0.4)
+theme_override_colors/icon_hover_pressed_color = Color(1, 1, 1, 0.4)
+
+[node name="restart" type="Button" parent="ui/CanvasLayer" unique_id=451651041]
+process_mode = 3
+offset_left = 288.00003
+offset_top = 443.0
+offset_right = 296.00003
+offset_bottom = 451.0
+scale = Vector2(33.649567, 9.615563)
+
+[connection signal="ready" from="CharacterBody2D" to="CharacterBody2D" method="_on_ready"]
+[connection signal="pressed" from="ui/CanvasLayer/pause" to="CharacterBody2D" method="_on_pause_pressed"]
+[connection signal="pressed" from="ui/CanvasLayer/play" to="CharacterBody2D" method="_on_play_pressed"]
+[connection signal="pressed" from="ui/CanvasLayer/exit" to="CharacterBody2D" method="_on_exit_pressed"]
+[connection signal="pressed" from="ui/CanvasLayer/restart" to="CharacterBody2D" method="_on_restart_pressed"]

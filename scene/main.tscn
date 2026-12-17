@@ -1,14 +1,7 @@
 [gd_scene format=3 uid="uid://2d51dklh7v76"]
 
-[ext_resource type="Texture2D" uid="uid://bp7hd0x27y5s8" path="res://Assest/10.png" id="1_ig7tw"]
-[ext_resource type="Script" uid="uid://c5y16ugafvumj" path="res://scene/main.gd" id="1_wp4xf"]
-[ext_resource type="PackedScene" uid="uid://u5o8hv3lgrsx" path="res://scene/santa.tscn" id="3_brvut"]
+[ext_resource type="PackedScene" uid="uid://qdv7r34c7ut5" path="res://santa.tscn" id="1_itxqv"]
 
 [node name="main" type="Node" unique_id=1704224115]
-script = ExtResource("1_wp4xf")
 
-[node name="background" type="Sprite2D" parent="." unique_id=1320282962]
-texture = ExtResource("1_ig7tw")
-offset = Vector2(432, 384)
-
-[node name="santa" parent="." unique_id=2125246820 instance=ExtResource("3_brvut")]
+[node name="santa" parent="." unique_id=217492880 instance=ExtResource("1_itxqv")]
