@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://daowpnqmvh22a"]
+
+[ext_resource type="Script" uid="uid://cokpqbp7fyckj" path="res://script/obstical.gd" id="1_yh828"]
+[ext_resource type="Texture2D" uid="uid://b2n5ie3dtt5n" path="res://Assest/pipe-green.png" id="2_qmybx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g13lv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d0vl4"]
+size = Vector2(48, 686)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lihx1"]
+size = Vector2(9, 304)
+
+[node name="obstical" type="CharacterBody2D" unique_id=1022344526]
+script = ExtResource("1_yh828")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=696098841]
+shape = SubResource("RectangleShape2D_g13lv")
+disabled = true
+
+[node name="top" type="Area2D" parent="." unique_id=884496633]
+position = Vector2(0, -298)
+
+[node name="Sprite2D" type="Sprite2D" parent="top" unique_id=370095277]
+texture = ExtResource("2_qmybx")
+flip_v = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="top" unique_id=1662480263]
+position = Vector2(0, -184)
+shape = SubResource("RectangleShape2D_d0vl4")
+
+[node name="bottom" type="Area2D" parent="." unique_id=1310978528]
+position = Vector2(4, 336)
+
+[node name="Sprite2D" type="Sprite2D" parent="bottom" unique_id=349111452]
+texture = ExtResource("2_qmybx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="bottom" unique_id=965440113]
+position = Vector2(0, 185)
+shape = SubResource("RectangleShape2D_d0vl4")
+
+[node name="score" type="Area2D" parent="." unique_id=927201529]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="score" unique_id=1888768512]
+position = Vector2(22.5, 23)
+shape = SubResource("RectangleShape2D_lihx1")
+
+[connection signal="body_entered" from="top" to="." method="_on_top_body_entered"]
+[connection signal="body_entered" from="bottom" to="." method="_on_bottom_body_entered"]
+[connection signal="body_entered" from="score" to="." method="_on_score_body_entered"]

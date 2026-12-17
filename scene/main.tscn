@@ -1,11 +1,15 @@
 [gd_scene format=3 uid="uid://2d51dklh7v76"]
 
+[ext_resource type="PackedScene" uid="uid://daowpnqmvh22a" path="res://scene/obstical.tscn" id="1_wp4xf"]
 [ext_resource type="PackedScene" uid="uid://cggicx742spv5" path="res://scene/ground.tscn" id="2_v0l8b"]
 [ext_resource type="PackedScene" uid="uid://u5o8hv3lgrsx" path="res://scene/santa.tscn" id="3_brvut"]
 
 [node name="main" type="Node" unique_id=1704224115]
 
-[node name="santa" parent="." unique_id=1726096626 instance=ExtResource("3_brvut")]
+[node name="obstical" parent="." unique_id=1022344526 instance=ExtResource("1_wp4xf")]
+position = Vector2(700, 429)
+
+[node name="santa" parent="." unique_id=1726096626 groups=["santa"] instance=ExtResource("3_brvut")]
 
 [node name="ground" parent="." unique_id=2066324830 instance=ExtResource("2_v0l8b")]
 position = Vector2(-2, 857)
