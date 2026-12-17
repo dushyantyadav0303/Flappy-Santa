@@ -26,7 +26,7 @@ func _physics_process(delta: float) -> void:
 		started = true
 	if not started:
 		return
-	velocity.x = SPEED
+	velocity.x = 0
 	velocity.y += GRAVITY * delta
 	move_and_slide()
 	$Sprite2D.rotation = clampf(velocity.y / 1000.0, -0.5, 0.8)

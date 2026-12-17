@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://daiu3iwtxvb8b"]
+
+[ext_resource type="Texture2D" uid="uid://cqy86tfg8qkfk" path="res://Assest/DECOR/christmas_tree.png" id="1_bcded"]
+[ext_resource type="Texture2D" uid="uid://b23fxksho4jp8" path="res://Assest/Tileset/Solid.png" id="2_rcc40"]
+[ext_resource type="Script" uid="uid://d2xrcdgdvveux" path="res://scene/collision_shape_2d.gd" id="3_dmulf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dmulf"]
+size = Vector2(136, 360)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1x4wn"]
+radius = 45.310043
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g13lv"]
+size = Vector2(73.936554, 266.1537)
+
+[node name="Area2D" type="Area2D" unique_id=1516853455]
+scale = Vector2(0.28560433, 0.30610886)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1096089671]
+position = Vector2(183.29324, 1155.3083)
+scale = Vector2(0.71673137, 0.65887046)
+texture = ExtResource("1_bcded")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=134642990]
+position = Vector2(159, 178)
+scale = Vector2(1.6029942, 1.7598213)
+shape = SubResource("RectangleShape2D_dmulf")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=786855220]
+position = Vector2(160.35715, 178.5)
+scale = Vector2(4.4071107, 9.76151)
+texture = ExtResource("2_rcc40")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=646116358]
+position = Vector2(189.29324, 994.3083)
+scale = Vector2(1.5187584, 1.7598213)
+shape = SubResource("CircleShape2D_1x4wn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollisionShape2D2" unique_id=1784605826]
+position = Vector2(-53.169407, 145.9697)
+rotation = 0.40407938
+scale = Vector2(1.0000001, 1.0000001)
+shape = SubResource("RectangleShape2D_g13lv")
+script = ExtResource("3_dmulf")
+
+[node name="tree" type="Node2D" parent="." unique_id=554266995]
+
+[connection signal="body_entered" from="." to="CollisionShape2D2/CollisionShape2D" method="_on_area_2d_body_entered"]
