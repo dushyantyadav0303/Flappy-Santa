@@ -71,8 +71,9 @@ animations = [{
 "speed": 10.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ixlb6"]
-size = Vector2(297, 148)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_oqcwv"]
+radius = 94.0
+height = 340.27966
 
 [node name="santa" type="Node2D" unique_id=1726096626]
 
@@ -80,7 +81,6 @@ size = Vector2(297, 148)
 layer = -16
 
 [node name="Bg" type="Sprite2D" parent="CanvasLayer" unique_id=296872385]
-visible = false
 position = Vector2(435.5, 458)
 scale = Vector2(2.0804877, 1.7228464)
 texture = ExtResource("6_ypbfk")
@@ -98,8 +98,9 @@ frame_progress = 0.60131836
 flip_h = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1800475367]
-position = Vector2(69.5, 485)
-shape = SubResource("RectangleShape2D_ixlb6")
+position = Vector2(69, 492)
+rotation = -1.3119973
+shape = SubResource("CapsuleShape2D_oqcwv")
 
 [node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=826375953]
 offset = Vector2(270, 0)
@@ -119,6 +120,7 @@ scale = Vector2(0.2, 0.2)
 texture_normal = ExtResource("3_u12st")
 
 [node name="play" type="TextureButton" parent="ui/CanvasLayer" unique_id=128166685]
+process_mode = 3
 offset_left = 483.00006
 offset_top = 419.99997
 offset_right = 966.00006

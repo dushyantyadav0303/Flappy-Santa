@@ -2,7 +2,6 @@
 
 [ext_resource type="Texture2D" uid="uid://cqy86tfg8qkfk" path="res://Assest/DECOR/christmas_tree.png" id="1_bcded"]
 [ext_resource type="Texture2D" uid="uid://b23fxksho4jp8" path="res://Assest/Tileset/Solid.png" id="2_rcc40"]
-[ext_resource type="Script" uid="uid://d2xrcdgdvveux" path="res://scene/collision_shape_2d.gd" id="3_dmulf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dmulf"]
 size = Vector2(136, 360)
@@ -12,6 +11,13 @@ radius = 45.310043
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g13lv"]
 size = Vector2(73.936554, 266.1537)
+
+[sub_resource type="GDScript" id="GDScript_bcded"]
+script/source = "extends CollisionShape2D
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	get_tree().reload_current_scene()
+"
 
 [node name="Area2D" type="Area2D" unique_id=1516853455]
 scale = Vector2(0.28560433, 0.30610886)
@@ -41,7 +47,7 @@ position = Vector2(-53.169407, 145.9697)
 rotation = 0.40407938
 scale = Vector2(1.0000001, 1.0000001)
 shape = SubResource("RectangleShape2D_g13lv")
-script = ExtResource("3_dmulf")
+script = SubResource("GDScript_bcded")
 
 [node name="tree" type="Node2D" parent="." unique_id=554266995]
 

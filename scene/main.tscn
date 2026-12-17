@@ -2,23 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://cggicx742spv5" path="res://scene/ground.tscn" id="2_v0l8b"]
 [ext_resource type="PackedScene" uid="uid://u5o8hv3lgrsx" path="res://scene/santa.tscn" id="3_brvut"]
-[ext_resource type="PackedScene" uid="uid://daiu3iwtxvb8b" path="res://scene/area_2d.tscn" id="3_wp4xf"]
-[ext_resource type="PackedScene" uid="uid://sgewuqq1n7v6" path="res://scene/parallax_background.tscn" id="4_brvut"]
 
 [node name="main" type="Node" unique_id=1704224115]
 
 [node name="santa" parent="." unique_id=1726096626 instance=ExtResource("3_brvut")]
 
-[node name="ParallaxBackground" parent="santa" unique_id=1499384185 instance=ExtResource("4_brvut")]
-scroll_offset = Vector2(1, 1)
-
-[node name="ground3" type="Node" parent="." unique_id=1184834490]
-
-[node name="ground" parent="ground3" unique_id=433209645 instance=ExtResource("2_v0l8b")]
-visible = true
-z_index = 140
-position = Vector2(443, 862)
-scale = Vector2(1.2779995, 1.2754314)
-
-[node name="Area2D" parent="ground3/ground" unique_id=1516853455 instance=ExtResource("3_wp4xf")]
-position = Vector2(267.6057, -497.08673)
+[node name="ground" parent="." unique_id=2066324830 instance=ExtResource("2_v0l8b")]
+position = Vector2(-2, 857)

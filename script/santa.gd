@@ -13,7 +13,8 @@ func _on_ready() -> void:
 	$"../ui/CanvasLayer/pause".hide()
 	$"../ui/CanvasLayer/exit".hide()
 	$"../ui/CanvasLayer/restart".hide()
-
+	get_tree().paused = true
+	
 
 
 
@@ -33,6 +34,7 @@ func _physics_process(delta: float) -> void:
 	
 	if get_slide_collision_count() > 0:
 		death()
+		get_tree().reload_current_scene()
 
 
 func death() -> void:

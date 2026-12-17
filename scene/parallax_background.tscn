@@ -1,11 +1,24 @@
 [gd_scene format=3 uid="uid://sgewuqq1n7v6"]
 
 [ext_resource type="Texture2D" uid="uid://6vs2i82h2v5" path="res://Assest/bg.png" id="1_d1mv6"]
-[ext_resource type="Script" uid="uid://ce4roh1l54nqq" path="res://scene/parallax_background.gd" id="1_dj2xn"]
 [ext_resource type="Texture2D" uid="uid://dlgs6gw3fm2pn" path="res://Assest/ground.png" id="2_dj2xn"]
 
+[sub_resource type="GDScript" id="GDScript_d1mv6"]
+script/source = "extends ParallaxBackground
+
+@onready var sky: Sprite2D = get_node(\"$sky\")
+
+const scroll_speed = 100
+
+func _ready():
+	sky . texture = load(\"res://Assest/bg.png\"+ str(randi_range(1, 2)) + \".png\")
+	
+func _process(delta):
+	scroll_offset.x -= scroll_speed * delta
+"
+
 [node name="ParallaxBackground" type="ParallaxBackground" unique_id=1499384185]
-script = ExtResource("1_dj2xn")
+script = SubResource("GDScript_d1mv6")
 
 [node name="sky" type="ParallaxLayer" parent="." unique_id=909751615]
 motion_mirroring = Vector2(852, 0)
@@ -26,7 +39,7 @@ motion_offset = Vector2(0.5, 0)
 motion_mirroring = Vector2(852, 0)
 
 [node name="sprite 2D" type="Sprite2D" parent="ground" unique_id=1484277080]
-position = Vector2(429, 869)
+position = Vector2(526, 808.00006)
 rotation = 3.1415927
 scale = Vector2(1.2324739, -1.6956768)
 texture = ExtResource("2_dj2xn")
